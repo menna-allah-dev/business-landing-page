@@ -422,8 +422,8 @@ cat > src/app/home/home.component.html <<'SRC_SRC_APP_HOME_HOME_COMPONENT_HTML'
                     <div class="card-body p-5">
                         <div class="small text-uppercase fw-bold text-muted">Starter</div>
                         <div class="mb-3">
-                            <span class="display-4 fw-bold">2,500 EGP</span>
-                            <span class="text-muted">one-off</span>
+                            <span class="display-4 fw-bold">2,500</span>
+                            <span class="text-muted">EGP, one-off</span>
                         </div>
                         <ul class="list-unstyled mb-4">
                             <li class="mb-2">
@@ -469,8 +469,8 @@ cat > src/app/home/home.component.html <<'SRC_SRC_APP_HOME_HOME_COMPONENT_HTML'
                             Studio
                         </div>
                         <div class="mb-3">
-                            <span class="display-4 fw-bold">6,500 EGP</span>
-                            <span class="text-muted">one-off</span>
+                            <span class="display-4 fw-bold">6,500</span>
+                            <span class="text-muted">EGP, one-off</span>
                         </div>
                         <ul class="list-unstyled mb-4">
                             <li class="mb-2">
@@ -512,8 +512,8 @@ cat > src/app/home/home.component.html <<'SRC_SRC_APP_HOME_HOME_COMPONENT_HTML'
                     <div class="card-body p-5">
                         <div class="small text-uppercase fw-bold text-muted">Launch</div>
                         <div class="mb-3">
-                            <span class="display-4 fw-bold">12,000 EGP</span>
-                            <span class="text-muted">one-off</span>
+                            <span class="display-4 fw-bold">12,000</span>
+                            <span class="text-muted">EGP, one-off</span>
                         </div>
                         <ul class="list-unstyled mb-4">
                             <li class="mb-2">
@@ -532,7 +532,7 @@ cat > src/app/home/home.component.html <<'SRC_SRC_APP_HOME_HOME_COMPONENT_HTML'
                                 <i class="bi bi-check text-primary"></i>
                                 Photo direction sheet for your own shots
                             </li>
-                            <li class="text-muted">
+                            <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
                                 Two-week turnaround, agreed in writing
                             </li>
