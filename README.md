@@ -4,6 +4,8 @@ A responsive business landing page built with Angular 16 and Bootstrap 5, made a
 
 Live site: https://menna-allah-dev.github.io/business-landing-page/
 
+The page is written as a demo for a fictional small design studio in Cairo, "Nile & Ink Studio". The studio, the packages, the prices and the sample feedback are illustrative, not a real business, and the footer says so. The contact form has no backend: it opens the visitor's email app with the message prefilled.
+
 ## How this repository is built
 
 The page is an Angular app, so GitHub Pages cannot serve it as-is. A GitHub Actions workflow builds it on every push to `main` and publishes the compiled output:
@@ -14,6 +16,6 @@ The page is an Angular app, so GitHub Pages cannot serve it as-is. A GitHub Acti
 
 ## Structure of the app
 
-- `navbar` - top navigation
-- `home` - hero, features, pricing, testimonials and contact sections
-- `footer` - copyright bar
+- `navbar` - top navigation with in-page links to the sections
+- `home` - hero, services, packages, sample feedback and the contact block
+- `footer` - studio name, demo notice
