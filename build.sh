@@ -351,7 +351,7 @@ export class HomeComponent {
       message.trim()
     ].join('\n');
 
-    this.status = 'Opening your email app with these details filled in. If nothing opens, write to ' + this.demoEmail + '.';
+    this.status = 'Opening your email app with these details filled in.';
     window.location.href = 'mailto:' + this.demoEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 }
