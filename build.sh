@@ -207,10 +207,10 @@ cat > src/index.html <<'SRC_SRC_INDEX_HTML'
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Business Landing Page</title>
+  <title>Nile &amp; Ink Studio | Branding and design in Cairo</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Business landing page built with Angular and Bootstrap.">
+  <meta name="description" content="Nile & Ink Studio: brand identity, social media design and print for small businesses in Cairo. A demo project built with Angular and Bootstrap.">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
@@ -310,14 +310,14 @@ SRC_SRC_APP_NAVBAR_NAVBAR_COMPONENT_TS
 cat > src/app/navbar/navbar.component.html <<'SRC_SRC_APP_NAVBAR_NAVBAR_COMPONENT_HTML'
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container px-5">
-        <a class="navbar-brand" href="#!">Start Bootstrap</a>
+        <a class="navbar-brand" href="#top">Nile &amp; Ink</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link active" aria-current="page" href="#!">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="#!">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="#!">Contact</a></li>
-                <li class="nav-item"><a class="nav-link" href="#!">Services</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="#top">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#features">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#pricing">Packages</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
             </ul>
         </div>
     </div>
@@ -333,55 +333,75 @@ import { Component } from '@angular/core';
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent {
+  readonly demoEmail = 'hello@nileandink.example';
+  status = '';
 
+  sendMessage(name: string, email: string, phone: string, message: string): void {
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      this.status = 'Please fill in your name, email address and message first.';
+      return;
+    }
+
+    const subject = 'Project enquiry from ' + name.trim();
+    const body = [
+      'Name: ' + name.trim(),
+      'Email: ' + email.trim(),
+      'Phone: ' + (phone.trim() || '-'),
+      '',
+      message.trim()
+    ].join('\n');
+
+    this.status = 'Opening your email app with these details filled in. If nothing opens, write to ' + this.demoEmail + '.';
+    window.location.href = 'mailto:' + this.demoEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
 }
 SRC_SRC_APP_HOME_HOME_COMPONENT_TS
 
 cat > src/app/home/home.component.html <<'SRC_SRC_APP_HOME_HOME_COMPONENT_HTML'
-<header class="bg-dark py-5">
+<header class="bg-dark py-5" id="top">
     <div class="container px-5">
         <div class="row gx-5 justify-content-center">
             <div class="col-lg-6">
                 <div class="text-center my-5">
-                    <h1 class="display-5 fw-bolder text-white mb-2">Present your business in a whole new way</h1>
-                    <p class="lead text-white-50 mb-4">Quickly design and customize responsive mobile-first sites with Bootstrap, the world’s most popular front-end open source toolkit!</p>
+                    <h1 class="display-5 fw-bolder text-white mb-2">Branding and design that make a small business look established</h1>
+                    <p class="lead text-white-50 mb-4">Nile &amp; Ink is a small design studio in Cairo. We build identities, menus, packaging and social templates for shops, cafés and studios that need to look sharp without a big agency budget.</p>
                     <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
-                        <a class="btn btn-primary btn-lg px-4 me-sm-3" href="#features">Get Started</a>
-                        <a class="btn btn-outline-light btn-lg px-4" href="#!">Learn More</a>
+                        <a class="btn btn-primary btn-lg px-4 me-sm-3" href="#features">See what we do</a>
+                        <a class="btn btn-outline-light btn-lg px-4" href="#contact">Ask for a quote</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </header>
-<!-- Features section-->
+<!-- Services section-->
 <section class="py-5 border-bottom" id="features">
     <div class="container px-5 my-5">
         <div class="row gx-5">
             <div class="col-lg-4 mb-5 mb-lg-0">
-                <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-collection"></i></div>
-                <h2 class="h4 fw-bolder">Featured title</h2>
-                <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-                <a class="text-decoration-none" href="#!">
-                    Call to action
+                <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-palette"></i></div>
+                <h2 class="h4 fw-bolder">Brand identity</h2>
+                <p>A logo in light and dark versions, a colour palette and a type pairing that work together on a sign, a bag and a phone screen. You get the editable files and a one-page guide your printer can follow.</p>
+                <a class="text-decoration-none" href="#pricing">
+                    See what is included
                     <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
             <div class="col-lg-4 mb-5 mb-lg-0">
-                <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-building"></i></div>
-                <h2 class="h4 fw-bolder">Featured title</h2>
-                <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-                <a class="text-decoration-none" href="#!">
-                    Call to action
+                <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-phone"></i></div>
+                <h2 class="h4 fw-bolder">Social media design</h2>
+                <p>Templates for posts and stories built on your identity, sized for Instagram and Facebook. You fill in the photo and the price, and the page keeps looking consistent without a designer on call every week.</p>
+                <a class="text-decoration-none" href="#pricing">
+                    See what is included
                     <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
             <div class="col-lg-4">
-                <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-toggles2"></i></div>
-                <h2 class="h4 fw-bolder">Featured title</h2>
-                <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-                <a class="text-decoration-none" href="#!">
-                    Call to action
+                <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-printer"></i></div>
+                <h2 class="h4 fw-bolder">Print and packaging</h2>
+                <p>Menus, flyers, stickers, labels and boxes. We set the artwork up in the size and resolution the printer asks for, then check the proof with you before anything goes on press.</p>
+                <a class="text-decoration-none" href="#pricing">
+                    See what is included
                     <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
@@ -389,155 +409,135 @@ cat > src/app/home/home.component.html <<'SRC_SRC_APP_HOME_HOME_COMPONENT_HTML'
     </div>
 </section>
 <!-- Pricing section-->
-<section class="bg-light py-5 border-bottom">
+<section class="bg-light py-5 border-bottom" id="pricing">
     <div class="container px-5 my-5">
         <div class="text-center mb-5">
-            <h2 class="fw-bolder">Pay as you grow</h2>
-            <p class="lead mb-0">With our no hassle pricing plans</p>
+            <h2 class="fw-bolder">Three ways to start</h2>
+            <p class="lead mb-0">One-off prices in Egyptian pounds, quoted before any work begins</p>
         </div>
         <div class="row gx-5 justify-content-center">
-            <!-- Pricing card free-->
+            <!-- Pricing card starter-->
             <div class="col-lg-6 col-xl-4">
                 <div class="card mb-5 mb-xl-0">
                     <div class="card-body p-5">
-                        <div class="small text-uppercase fw-bold text-muted">Free</div>
+                        <div class="small text-uppercase fw-bold text-muted">Starter</div>
                         <div class="mb-3">
-                            <span class="display-4 fw-bold">$0</span>
-                            <span class="text-muted">/ mo.</span>
+                            <span class="display-4 fw-bold">2,500 EGP</span>
+                            <span class="text-muted">one-off</span>
                         </div>
                         <ul class="list-unstyled mb-4">
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                <strong>1 users</strong>
+                                <strong>Logo</strong>
+                                in light and dark versions
                             </li>
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                5GB storage
+                                Colour palette and type pairing
                             </li>
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                Unlimited public projects
+                                One-page brand sheet as a PDF
                             </li>
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                Community access
+                                Two rounds of changes
                             </li>
                             <li class="mb-2 text-muted">
                                 <i class="bi bi-x"></i>
-                                Unlimited private projects
+                                Social media templates
                             </li>
                             <li class="mb-2 text-muted">
                                 <i class="bi bi-x"></i>
-                                Dedicated support
-                            </li>
-                            <li class="mb-2 text-muted">
-                                <i class="bi bi-x"></i>
-                                Free linked domain
+                                Menu or flyer design
                             </li>
                             <li class="text-muted">
                                 <i class="bi bi-x"></i>
-                                Monthly status reports
+                                Packaging or signage
                             </li>
                         </ul>
-                        <div class="d-grid"><a class="btn btn-outline-primary" href="#!">Choose plan</a></div>
+                        <div class="d-grid"><a class="btn btn-outline-primary" href="#contact">Start with Starter</a></div>
                     </div>
                 </div>
             </div>
-            <!-- Pricing card pro-->
+            <!-- Pricing card studio-->
             <div class="col-lg-6 col-xl-4">
                 <div class="card mb-5 mb-xl-0">
                     <div class="card-body p-5">
                         <div class="small text-uppercase fw-bold">
                             <i class="bi bi-star-fill text-warning"></i>
-                            Pro
+                            Studio
                         </div>
                         <div class="mb-3">
-                            <span class="display-4 fw-bold">$9</span>
-                            <span class="text-muted">/ mo.</span>
+                            <span class="display-4 fw-bold">6,500 EGP</span>
+                            <span class="text-muted">one-off</span>
                         </div>
                         <ul class="list-unstyled mb-4">
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                <strong>5 users</strong>
+                                <strong>Everything in Starter</strong>
                             </li>
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                5GB storage
+                                Six post and three story templates
                             </li>
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                Unlimited public projects
+                                One menu, flyer or price list
                             </li>
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                Community access
+                                Print-ready files for your printer
                             </li>
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                Unlimited private projects
+                                Three rounds of changes
                             </li>
-                            <li class="mb-2">
-                                <i class="bi bi-check text-primary"></i>
-                                Dedicated support
-                            </li>
-                            <li class="mb-2">
-                                <i class="bi bi-check text-primary"></i>
-                                Free linked domain
+                            <li class="mb-2 text-muted">
+                                <i class="bi bi-x"></i>
+                                Packaging or signage
                             </li>
                             <li class="text-muted">
                                 <i class="bi bi-x"></i>
-                                Monthly status reports
+                                Multi-page brand guide
                             </li>
                         </ul>
-                        <div class="d-grid"><a class="btn btn-primary" href="#!">Choose plan</a></div>
+                        <div class="d-grid"><a class="btn btn-primary" href="#contact">Start with Studio</a></div>
                     </div>
                 </div>
             </div>
-            <!-- Pricing card enterprise-->
+            <!-- Pricing card launch-->
             <div class="col-lg-6 col-xl-4">
                 <div class="card">
                     <div class="card-body p-5">
-                        <div class="small text-uppercase fw-bold text-muted">Enterprise</div>
+                        <div class="small text-uppercase fw-bold text-muted">Launch</div>
                         <div class="mb-3">
-                            <span class="display-4 fw-bold">$49</span>
-                            <span class="text-muted">/ mo.</span>
+                            <span class="display-4 fw-bold">12,000 EGP</span>
+                            <span class="text-muted">one-off</span>
                         </div>
                         <ul class="list-unstyled mb-4">
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                <strong>Unlimited users</strong>
+                                <strong>Everything in Studio</strong>
                             </li>
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                5GB storage
+                                Packaging or shop signage design
                             </li>
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                Unlimited public projects
+                                Twelve-page brand guide
                             </li>
                             <li class="mb-2">
                                 <i class="bi bi-check text-primary"></i>
-                                Community access
-                            </li>
-                            <li class="mb-2">
-                                <i class="bi bi-check text-primary"></i>
-                                Unlimited private projects
-                            </li>
-                            <li class="mb-2">
-                                <i class="bi bi-check text-primary"></i>
-                                Dedicated support
-                            </li>
-                            <li class="mb-2">
-                                <i class="bi bi-check text-primary"></i>
-                                <strong>Unlimited</strong>
-                                linked domains
+                                Photo direction sheet for your own shots
                             </li>
                             <li class="text-muted">
                                 <i class="bi bi-check text-primary"></i>
-                                Monthly status reports
+                                Two-week turnaround, agreed in writing
                             </li>
                         </ul>
-                        <div class="d-grid"><a class="btn btn-outline-primary" href="#!">Choose plan</a></div>
+                        <div class="d-grid"><a class="btn btn-outline-primary" href="#contact">Start with Launch</a></div>
                     </div>
                 </div>
             </div>
@@ -545,11 +545,11 @@ cat > src/app/home/home.component.html <<'SRC_SRC_APP_HOME_HOME_COMPONENT_HTML'
     </div>
 </section>
 <!-- Testimonials section-->
-<section class="py-5 border-bottom">
+<section class="py-5 border-bottom" id="testimonials">
     <div class="container px-5 my-5 px-5">
         <div class="text-center mb-5">
-            <h2 class="fw-bolder">Customer testimonials</h2>
-            <p class="lead mb-0">Our customers love working with us</p>
+            <h2 class="fw-bolder">Sample feedback</h2>
+            <p class="lead mb-0">Written for this demo, not collected from real clients</p>
         </div>
         <div class="row gx-5 justify-content-center">
             <div class="col-lg-6">
@@ -559,8 +559,8 @@ cat > src/app/home/home.component.html <<'SRC_SRC_APP_HOME_HOME_COMPONENT_HTML'
                         <div class="d-flex">
                             <div class="flex-shrink-0"><i class="bi bi-chat-right-quote-fill text-primary fs-1"></i></div>
                             <div class="ms-4">
-                                <p class="mb-1">Thank you for putting together such a great product. We loved working with you and the whole team, and we will be recommending you to others!</p>
-                                <div class="small text-muted">- Client Name, Location</div>
+                                <p class="mb-1">We wanted something simple that still looked like us. The logo and the menu arrived together and we have not had to change a thing since.</p>
+                                <div class="small text-muted">Sample feedback written for this demo, not a real client</div>
                             </div>
                         </div>
                     </div>
@@ -571,8 +571,8 @@ cat > src/app/home/home.component.html <<'SRC_SRC_APP_HOME_HOME_COMPONENT_HTML'
                         <div class="d-flex">
                             <div class="flex-shrink-0"><i class="bi bi-chat-right-quote-fill text-primary fs-1"></i></div>
                             <div class="ms-4">
-                                <p class="mb-1">The whole team was a huge help with putting things together for our company and brand. We will be hiring them again in the near future for additional work!</p>
-                                <div class="small text-muted">- Client Name, Location</div>
+                                <p class="mb-1">The post templates had us looking consistent in a week. It is the first time our page has matched the shop.</p>
+                                <div class="small text-muted">Sample feedback written for this demo, not a real client</div>
                             </div>
                         </div>
                     </div>
@@ -582,58 +582,34 @@ cat > src/app/home/home.component.html <<'SRC_SRC_APP_HOME_HOME_COMPONENT_HTML'
     </div>
 </section>
 <!-- Contact section-->
-<section class="bg-light py-5">
+<section class="bg-light py-5" id="contact">
     <div class="container px-5 my-5 px-5">
         <div class="text-center mb-5">
             <div class="feature bg-primary bg-gradient text-white rounded-3 mb-3"><i class="bi bi-envelope"></i></div>
-            <h2 class="fw-bolder">Get in touch</h2>
-            <p class="lead mb-0">We'd love to hear from you</p>
+            <h2 class="fw-bolder">Tell us about your project</h2>
+            <p class="lead mb-0">A few lines about what you sell and what you need is enough. We reply within two working days.</p>
         </div>
         <div class="row gx-5 justify-content-center">
             <div class="col-lg-6">
-    
-                <form id="contactForm" data-sb-form-api-token="API_TOKEN">
-                    <!-- Name input-->
-                    <div class="form-floating mb-3">
-                        <input class="form-control" id="name" type="text" placeholder="Enter your name..." data-sb-validations="required" />
-                        <label for="name">Full name</label>
-                        <div class="invalid-feedback" data-sb-feedback="name:required">A name is required.</div>
-                    </div>
-                    <!-- Email address input-->
-                    <div class="form-floating mb-3">
-                        <input class="form-control" id="email" type="email" placeholder="name@example.com" data-sb-validations="required,email" />
-                        <label for="email">Email address</label>
-                        <div class="invalid-feedback" data-sb-feedback="email:required">An email is required.</div>
-                        <div class="invalid-feedback" data-sb-feedback="email:email">Email is not valid.</div>
-                    </div>
-                    <!-- Phone number input-->
-                    <div class="form-floating mb-3">
-                        <input class="form-control" id="phone" type="tel" placeholder="(123) 456-7890" data-sb-validations="required" />
-                        <label for="phone">Phone number</label>
-                        <div class="invalid-feedback" data-sb-feedback="phone:required">A phone number is required.</div>
-                    </div>
-                    <!-- Message input-->
-                    <div class="form-floating mb-3">
-                        <textarea class="form-control" id="message" type="text" placeholder="Enter your message here..." style="height: 10rem" data-sb-validations="required"></textarea>
-                        <label for="message">Message</label>
-                        <div class="invalid-feedback" data-sb-feedback="message:required">A message is required.</div>
-                    </div>
-                    <!-- Submit success message-->
-                    <!---->
-                    <!-- This is what your users will see when the form-->
-                    <!-- has successfully submitted-->
-                    <div class="d-none" id="submitSuccessMessage">
-                        <div class="text-center mb-3">
-                            <div class="fw-bolder">Form submission successful!</div>
-                            To activate this form, sign up at
-                            <br />
-                            <a href="https://startbootstrap.com/solution/contact-forms">https://startbootstrap.com/solution/contact-forms</a>
-                        </div>
-                    </div>
-                    <div class="d-none" id="submitErrorMessage"><div class="text-center text-danger mb-3">Error sending message!</div></div>
-                    <!-- Submit Button-->
-                    <div class="d-grid"><button class="btn btn-primary btn-lg disabled" id="submitButton" type="submit">Submit</button></div>
-                </form>
+                <div class="form-floating mb-3">
+                    <input class="form-control" id="name" type="text" placeholder="Enter your name..." #name />
+                    <label for="name">Full name</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input class="form-control" id="email" type="email" placeholder="name@example.com" #email />
+                    <label for="email">Email address</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input class="form-control" id="phone" type="tel" placeholder="(123) 456-7890" #phone />
+                    <label for="phone">Phone number</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <textarea class="form-control" id="message" placeholder="Enter your message here..." style="height: 10rem" #message></textarea>
+                    <label for="message">Message</label>
+                </div>
+                <div class="d-grid"><button class="btn btn-primary btn-lg" id="submitButton" type="button" (click)="sendMessage(name.value, email.value, phone.value, message.value)">Send enquiry</button></div>
+                <p class="small text-muted mt-3 mb-0" *ngIf="status">{{ status }}</p>
+                <p class="small text-muted mt-2 mb-0">This form opens your email app with the details filled in. You can also write to hello&#64;nileandink.example.</p>
             </div>
         </div>
     </div>
@@ -655,7 +631,10 @@ SRC_SRC_APP_FOOTER_FOOTER_COMPONENT_TS
 
 cat > src/app/footer/footer.component.html <<'SRC_SRC_APP_FOOTER_FOOTER_COMPONENT_HTML'
  <footer class="py-5 bg-dark">
-            <div class="container px-5"><p class="m-0 text-center text-white">Copyright &copy; Your Website 2023</p></div>
+            <div class="container px-5">
+                <p class="m-0 text-center text-white">Nile &amp; Ink Studio &copy; 2026</p>
+                <p class="m-0 mt-2 text-center text-white-50 small">Demo project built with Angular and Bootstrap. The studio, the prices and the feedback on this page are illustrative, not a real business.</p>
+            </div>
         </footer>
 SRC_SRC_APP_FOOTER_FOOTER_COMPONENT_HTML
 
